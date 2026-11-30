@@ -231,9 +231,9 @@ body.menu-open{overflow:hidden}
             <div><h3 id="cls">Standard 1</h3><div class="sub" id="summary"></div></div>
             <div class="week" id="week" aria-label="Days with class"></div>
           </div>
-          <div class="seg" id="seg" role="group" aria-label="Which month" hidden>
-            <button type="button" data-mode="nov" aria-pressed="true">November</button>
-            <button type="button" data-mode="reg" aria-pressed="false">From December</button>
+          <div class="seg" id="seg" role="group" aria-label="Which month">
+            <button type="button" data-mode="dec" aria-pressed="true">December</button>
+            <button type="button" data-mode="jan" aria-pressed="false">January</button>
           </div>
           <div class="days" id="days"></div>
           <div class="note" id="note" hidden></div>
@@ -262,15 +262,23 @@ body.menu-open{overflow:hidden}
 </main>
 
 <footer>
-  <div class="wrap"><span>© PTITC · Pusat Tuisyen Intelek Transformasi Cakna. Times are for the 2027 session.</span><a href="index.html">← Back to home</a></div>
+  <div class="wrap"><span>© PTITC · Pusat Tuisyen Intelek Transformasi Cakna. December times are for December 2026. January times are for the 2027 session.</span><a href="index.html">← Back to home</a></div>
 </footer>
 
 <script src="timetable-data.js"></script>
 <script>
-let branch = "kjg", T = BR.kjg.T, NOV = BR.kjg.NOV, mode = "nov", current = "std1", tab = "tt";
+// December 2026 uses the shared DEC timetable; from 1 Jan 2027 the page opens on January.
+const START = new Date() < new Date("2027-01-01T00:00:00+08:00") ? "dec" : "jan";
+let branch = "kjg", T = BR.kjg.T, mode = START, current = "std1", tab = "tt";
+function active(){ return mode === "dec" ? DEC : T; }
 function fmt(hm){ let [h,m]=hm.split(":").map(Number); const ap=h>=12?"PM":"AM"; h=h%12||12; return h+":"+String(m).padStart(2,"0")+" "+ap; }
 function range(a,b){ const A=fmt(a), B=fmt(b); return A.slice(-2)===B.slice(-2) ? A.slice(0,-3)+" – "+B : A+" – "+B; }
 function esc(s){ return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+// December lessons carry no room; only the Online branch is tagged.
+function roomTag(l, isDec){
+  const t = isDec ? (branch === "onl" ? "Online" : "") : (l[4] === "Online" ? "Online" : "Room " + l[4]);
+  return t ? '<span class="room">' + t + "</span>" : "";
+}
 function setHash(){ try { history.replaceState(null, "", "#" + branch + "-" + current); } catch (e) {} }
 
 // Branch buttons
@@ -291,21 +299,21 @@ for (const key of KEYS) {
   const isStd = key.startsWith("std");
   b.innerHTML = "<small>" + (isStd ? "STD" : "FORM") + "</small>" + key.replace(/\D/g, "");
   b.setAttribute("aria-label", (isStd ? "Standard " : "Form ") + key.replace(/\D/g, ""));
-  b.addEventListener("click", () => { mode = "nov"; show(key, true); });
+  b.addEventListener("click", () => show(key, true));
   document.getElementById(isStd ? "primary" : "secondary").appendChild(b);
 }
 
 function show(key, user){
-  document.querySelectorAll("#classpick .chip").forEach(b => { b.hidden = !T[b.dataset.key]; });
+  const A = active(), isDec = mode === "dec";
+  document.querySelectorAll("#classpick .chip").forEach(b => { b.hidden = !A[b.dataset.key]; });
   document.getElementById("g-p").hidden = !document.querySelector("#primary .chip:not([hidden])");
   document.getElementById("g-s").hidden = !document.querySelector("#secondary .chip:not([hidden])");
-  if (!T[key]) key = Object.keys(T)[0];
+  if (!A[key]) key = Object.keys(A)[0];
   current = key;
-  const base = T[key], nov = NOV[key], useNov = !!nov && mode === "nov";
-  const lessons = (useNov ? nov.lessons : base.lessons).slice().sort((a, b) => DAYS.indexOf(a[0]) - DAYS.indexOf(b[0]) || a[1].localeCompare(b[1]));
+  const base = A[key];
+  const lessons = base.lessons.slice().sort((a, b) => DAYS.indexOf(a[0]) - DAYS.indexOf(b[0]) || a[1].localeCompare(b[1]));
   document.querySelectorAll("#classpick .chip").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.key === key)));
-  const seg = document.getElementById("seg"); seg.hidden = !nov;
-  seg.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.mode === (useNov ? "nov" : "reg"))));
+  document.querySelectorAll("#seg button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.mode === mode)));
   document.getElementById("cls").textContent = base.name;
   const used = DAYS.filter(d => lessons.some(l => l[0] === d));
   document.getElementById("summary").textContent = lessons.length + " classes a week · " + used.length + " days";
@@ -314,9 +322,9 @@ function show(key, user){
     const ls = lessons.filter(l => l[0] === d);
     return '<article class="day"><h4>' + DAYNAME[d] + "<small>" + ls.length + (ls.length > 1 ? " classes" : " class") + "</small></h4>" +
       ls.map(l => '<div class="lesson" style="--c: var(' + (COLORS[l[3]] || "--muted") + ')"><span class="bar"></span><div><div class="subj">' + esc(l[3]) +
-        '</div><div class="time">' + range(l[1], l[2]) + (ls.filter(x => x[1] === l[1]).length > 1 ? " · choose one" : "") + '</div></div><span class="room">' + (l[4] === "Online" ? "Online" : "Room " + l[4]) + "</span></div>").join("") + "</article>";
+        '</div><div class="time">' + range(l[1], l[2]) + (ls.filter(x => x[1] === l[1]).length > 1 ? " · choose one" : "") + '</div></div>' + roomTag(l, isDec) + "</div>").join("") + "</article>";
   }).join("");
-  const noteText = [useNov ? nov.note : "", base.note].filter(Boolean).join(" ");
+  const noteText = [isDec && branch === "onl" ? "Live online classes. Times are Malaysia time." : "", base.note].filter(Boolean).join(" ");
   const note = document.getElementById("note"); note.hidden = !noteText; note.textContent = noteText;
   if (user) setHash();
 }
@@ -362,7 +370,7 @@ document.getElementById("tab-fees").addEventListener("click", () => setTab("fees
 document.querySelectorAll("#seg button").forEach(b => b.addEventListener("click", () => { mode = b.dataset.mode; show(current, false); }));
 
 function openBranch(k, user){
-  branch = k; T = BR[k].T; NOV = BR[k].NOV; mode = "nov";
+  branch = k; T = BR[k].T;
   document.querySelectorAll(".bt").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.k === k)));
   document.getElementById("br-name").textContent = "PTITC " + BR[k].name;
   document.getElementById("br-area").textContent = AREA[k];
