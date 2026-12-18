@@ -274,9 +274,9 @@ function active(){ return mode === "dec" ? DEC : T; }
 function fmt(hm){ let [h,m]=hm.split(":").map(Number); const ap=h>=12?"PM":"AM"; h=h%12||12; return h+":"+String(m).padStart(2,"0")+" "+ap; }
 function range(a,b){ const A=fmt(a), B=fmt(b); return A.slice(-2)===B.slice(-2) ? A.slice(0,-3)+" – "+B : A+" – "+B; }
 function esc(s){ return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
-// December lessons carry no room; only the Online branch is tagged.
+// December lessons carry no room; only the Online branch is tagged. A lesson without a room shows no room tag.
 function roomTag(l, isDec){
-  const t = isDec ? (branch === "onl" ? "Online" : "") : (l[4] === "Online" ? "Online" : "Room " + l[4]);
+  const t = isDec ? (branch === "onl" ? "Online" : "") : (l[4] === "Online" ? "Online" : (l[4] ? "Room " + l[4] : ""));
   return t ? '<span class="room">' + t + "</span>" : "";
 }
 function setHash(){ try { history.replaceState(null, "", "#" + branch + "-" + current); } catch (e) {} }
