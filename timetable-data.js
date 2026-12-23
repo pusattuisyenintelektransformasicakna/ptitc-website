@@ -2,13 +2,13 @@
 // Lesson format: [day, start, end, subject, room]
 const DAYS = ["Mon","Tue","Wed","Thu","Fri","Sat"];
 const DAYNAME = { Mon:"Monday", Tue:"Tuesday", Wed:"Wednesday", Thu:"Thursday", Fri:"Friday", Sat:"Saturday" };
-const COLORS = { "Bahasa Melayu":"--s-bm", "English":"--s-en", "Mathematics":"--s-ma", "Science":"--s-sc", "Tamil":"--s-ta",
+const COLORS = { "Bahasa Melayu":"--s-bm", "English":"--s-en", "Mathematics":"--s-ma", "Science":"--s-sc", "Alam dan Manusia":"--s-sc", "Tamil":"--s-ta",
   "Sejarah":"--s-se", "Sejarah (Tamil)":"--s-se", "Geography":"--s-ge", "Perniagaan":"--s-bz", "Physics":"--s-ph",
   "Chemistry":"--s-ch", "Add Maths":"--s-ma", "Accounts":"--s-bz", "Biology":"--s-sc",
   "Maths (English)":"--s-ma", "Maths (Tamil)":"--s-ma", "Science (English)":"--s-sc", "Science (Tamil)":"--s-sc" };
 
 const T_S2 = {
-  std1: { name:"Standard 1", level:"p", lessons:[["Mon","20:00","21:00","English",1],["Tue","20:00","21:00","Bahasa Melayu",5],["Fri","20:00","21:00","Tamil",5],["Sat","13:30","14:30","Mathematics",5],["Sat","14:30","15:30","Science",5]] },
+  std1: { name:"Standard 1", level:"p", lessons:[["Mon","20:00","21:00","English",1],["Tue","20:00","21:00","Bahasa Melayu",5],["Fri","20:00","21:00","Tamil",5],["Sat","13:30","14:30","Mathematics",5],["Sat","14:30","15:30","Alam dan Manusia",5]] },
   std2: { name:"Standard 2", level:"p", lessons:[["Mon","21:00","22:00","English",5],["Tue","21:00","22:00","Bahasa Melayu",5],["Fri","21:00","22:00","Tamil",5],["Sat","15:30","16:30","Mathematics",5],["Sat","16:30","17:30","Science",5]] },
   std3: { name:"Standard 3", level:"p", lessons:[["Mon","20:00","21:00","Tamil",5],["Thu","20:00","21:00","Mathematics",5],["Thu","21:00","22:00","Science",5],["Sat","13:30","14:30","Bahasa Melayu",2],["Sat","14:30","15:30","English",2]] },
   std4: { name:"Standard 4", level:"p", lessons:[["Mon","18:00","19:00","Tamil",4],["Mon","19:00","20:00","Sejarah (Tamil)",4],["Tue","19:00","20:00","Bahasa Melayu",4],["Thu","18:00","19:00","Mathematics",4],["Thu","19:00","20:00","Science",4],["Sat","13:30","14:30","English",4]] },
@@ -22,7 +22,7 @@ const T_S2 = {
 };
 const F45 = "Attend only the subjects you have registered for.";
 const T_SMY = {
-  std1: { name:"Standard 1", level:"p", lessons:[["Wed","20:00","21:00","Science",2],["Wed","21:00","22:00","English",2],["Thu","20:00","21:00","Bahasa Melayu",2],["Thu","21:00","22:00","Mathematics",2],["Fri","19:00","20:00","Tamil",2]] },
+  std1: { name:"Standard 1", level:"p", lessons:[["Wed","20:00","21:00","Alam dan Manusia",2],["Wed","21:00","22:00","English",2],["Thu","20:00","21:00","Bahasa Melayu",2],["Thu","21:00","22:00","Mathematics",2],["Fri","19:00","20:00","Tamil",2]] },
   std2: { name:"Standard 2", level:"p", lessons:[["Wed","19:00","20:00","Science",1],["Wed","20:00","21:00","English",1],["Thu","19:00","20:00","Bahasa Melayu",5],["Thu","20:00","21:00","Mathematics",5],["Fri","20:00","21:00","Tamil",2]] },
   std3: { name:"Standard 3", level:"p", lessons:[["Wed","18:00","19:00","Science",2],["Wed","19:00","20:00","English",2],["Thu","18:00","19:00","Bahasa Melayu",4],["Thu","19:00","20:00","Mathematics",4],["Fri","21:00","22:00","Tamil",2]] },
   std4: { name:"Standard 4", level:"p", lessons:[["Mon","18:00","19:00","Bahasa Melayu",1],["Mon","19:00","20:00","Mathematics",1],["Tue","18:00","19:00","English",1],["Tue","19:00","20:00","Tamil",1],["Thu","18:00","19:00","Sejarah",2],["Thu","19:00","20:00","Science",2]] },
@@ -37,7 +37,7 @@ const T_SMY = {
 const F45_SDG = "Attend only the subjects you have registered for. Chemistry, Physics, Biology and Accounts are not offered at Serdang yet.";
 const SDG_23 = [["Tue","18:00","19:00","Mathematics",2],["Wed","20:00","21:00","Bahasa Melayu",2],["Wed","21:00","22:00","Science",2],["Thu","18:00","19:00","Tamil",2],["Thu","19:00","20:00","English",2]];
 const T_SDG = {
-  std1: { name:"Standard 1", level:"p", lessons:[["Wed","19:00","20:00","Mathematics",3],["Wed","20:00","21:00","Science",3],["Wed","21:00","22:00","Bahasa Melayu",3],["Thu","18:00","19:00","English",3],["Thu","19:00","20:00","Tamil",3]] },
+  std1: { name:"Standard 1", level:"p", lessons:[["Wed","19:00","20:00","Mathematics",3],["Wed","20:00","21:00","Alam dan Manusia",3],["Wed","21:00","22:00","Bahasa Melayu",3],["Thu","18:00","19:00","English",3],["Thu","19:00","20:00","Tamil",3]] },
   std2: { name:"Standard 2", level:"p", lessons:SDG_23 },
   std3: { name:"Standard 3", level:"p", lessons:SDG_23 },
   std4: { name:"Standard 4", level:"p", lessons:[["Mon","18:00","19:00","Sejarah",2],["Tue","18:00","19:00","Science",4],["Tue","19:00","20:00","Mathematics",2],["Thu","20:00","21:00","English",2],["Thu","21:00","22:00","Tamil",2],["Fri","18:00","19:00","Bahasa Melayu",2]] },
@@ -52,7 +52,7 @@ const T_SDG = {
 const F45_KJG = "Science stream: Physics, Chemistry and Biology. Other students: Accounts and Science. Attend only the subjects you have registered for.";
 // Kajang: updated from the written timetable 2027 (19 Dec 2026). No room numbers given, so none are shown.
 const T_KJG = {
-  std1: { name:"Standard 1", level:"p", lessons:[["Wed","20:00","21:00","Tamil"],["Wed","21:00","22:00","English"],["Thu","20:00","21:00","Science"],["Sat","14:30","15:30","Mathematics"],["Sat","15:30","16:30","Bahasa Melayu"]] },
+  std1: { name:"Standard 1", level:"p", lessons:[["Wed","20:00","21:00","Tamil"],["Wed","21:00","22:00","English"],["Thu","20:00","21:00","Alam dan Manusia"],["Sat","14:30","15:30","Mathematics"],["Sat","15:30","16:30","Bahasa Melayu"]] },
   std2: { name:"Standard 2", level:"p", lessons:[["Wed","20:00","21:00","Tamil"],["Wed","21:00","22:00","English"],["Thu","20:00","21:00","Science"],["Sat","14:30","15:30","Mathematics"],["Sat","15:30","16:30","Bahasa Melayu"]] },
   std3: { name:"Standard 3", level:"p", lessons:[["Wed","20:00","21:00","English"],["Wed","21:00","22:00","Tamil"],["Thu","21:00","22:00","Science"],["Sat","14:30","15:30","Bahasa Melayu"],["Sat","15:30","16:30","Mathematics"]] },
   std4: { name:"Standard 4", level:"p", lessons:[["Mon","18:00","19:00","Tamil"],["Mon","19:00","20:00","Sejarah"],["Tue","19:00","20:00","Bahasa Melayu"],["Tue","20:00","21:00","English"],["Fri","18:00","19:00","Mathematics"],["Fri","19:00","20:00","Science"]] },
@@ -76,7 +76,7 @@ const T_ONL = {
 // Lesson format here: [day, start, end, subject]. Two classes at the same time show as "choose one".
 const F45_DEC = "Attend only the subjects you have registered for.";
 const DEC = {
-  std1: { name:"Standard 1", level:"p", lessons:[["Mon","20:00","21:00","Tamil"],["Mon","21:00","22:00","Bahasa Melayu"],["Wed","20:00","21:00","Mathematics"],["Wed","21:00","22:00","Science"],["Thu","20:00","21:00","English"]] },
+  std1: { name:"Standard 1", level:"p", lessons:[["Mon","20:00","21:00","Tamil"],["Mon","21:00","22:00","Bahasa Melayu"],["Wed","20:00","21:00","Mathematics"],["Wed","21:00","22:00","Alam dan Manusia"],["Thu","20:00","21:00","English"]] },
   std2: { name:"Standard 2", level:"p", lessons:[["Mon","20:00","21:00","Bahasa Melayu"],["Mon","21:00","22:00","Tamil"],["Tue","20:00","21:00","Mathematics"],["Tue","20:00","21:00","Maths (Tamil)"],["Tue","21:00","22:00","Science"],["Tue","21:00","22:00","Science (Tamil)"],["Thu","21:00","22:00","English"]] },
   std3: { name:"Standard 3", level:"p", lessons:[["Mon","20:00","21:00","Bahasa Melayu"],["Mon","21:00","22:00","Tamil"],["Tue","20:00","21:00","Science"],["Tue","20:00","21:00","Science (Tamil)"],["Tue","21:00","22:00","Mathematics"],["Tue","21:00","22:00","Maths (Tamil)"],["Thu","21:00","22:00","English"]] },
   std4: { name:"Standard 4", level:"p", lessons:[["Mon","19:45","20:45","Bahasa Melayu"],["Mon","21:00","22:00","Mathematics"],["Mon","21:00","22:00","Maths (Tamil)"],["Tue","19:45","20:45","Sejarah (Tamil)"],["Tue","21:00","22:00","English"],["Thu","19:45","20:45","Science"],["Thu","19:45","20:45","Science (Tamil)"],["Thu","21:00","22:00","Tamil"]] },
