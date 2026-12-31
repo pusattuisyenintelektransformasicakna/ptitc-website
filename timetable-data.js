@@ -34,8 +34,8 @@ const T_SMY = {
   form4: { name:"Form 4", level:"s",note:F45, lessons:[["Mon","19:00","20:15","Accounts",4],["Mon","21:15","22:30","Physics",5],["Tue","18:00","19:00","English",2],["Tue","19:30","20:45","Add Maths",2],["Thu","17:00","18:15","Mathematics",1],["Fri","17:00","18:00","Bahasa Melayu",2],["Fri","18:00","19:00","Sejarah",2],["Sat","13:00","14:15","Chemistry",1],["Sat","16:00","17:15","Science",1],["Sat","17:15","18:30","Perniagaan",2]] },
   form5: { name:"Form 5", level:"s",note:F45, lessons:[["Mon","20:00","21:15","Physics",5],["Mon","20:15","21:30","Accounts",4],["Tue","17:00","18:00","English",1],["Tue","20:45","22:00","Add Maths",2],["Thu","18:15","19:30","Mathematics",1],["Fri","18:00","19:00","Bahasa Melayu",1],["Fri","19:00","20:00","Sejarah",1],["Sat","14:15","15:30","Chemistry",1],["Sat","16:00","17:15","Perniagaan",2],["Sat","17:15","18:30","Science",1]] },
 };
-const F45_SDG = "Attend only the subjects you have registered for. Chemistry, Physics, Biology and Accounts are not offered at Serdang yet.";
-// Serdang: updated from the Serdang timetable (28 Dec 2026). No room numbers given, so none are shown.
+const F45_SDG = "Attend only the subjects you have registered for. Chemistry, Biology and Accounts are not offered at Serdang yet.";
+// Serdang: updated from the Serdang timetable (31 Dec 2026). No room numbers given, so none are shown.
 const T_SDG = {
   std1: { name:"Standard 1", level:"p", lessons:[["Mon","19:00","20:00","Mathematics"],["Mon","20:00","21:00","Alam dan Manusia"],["Thu","19:00","20:00","English"],["Thu","20:00","21:00","Bahasa Melayu"],["Fri","19:00","20:00","Tamil"]] },
   std2: { name:"Standard 2", level:"p", lessons:[["Mon","19:00","20:00","Mathematics"],["Mon","20:00","21:00","Science"],["Thu","19:00","20:00","English"],["Thu","20:00","21:00","Bahasa Melayu"],["Fri","19:00","20:00","Tamil"]] },
@@ -46,8 +46,8 @@ const T_SDG = {
   form1: { name:"Form 1", level:"s", lessons:[["Thu","20:00","21:00","Geography"],["Thu","21:00","22:00","Science"],["Fri","20:00","21:00","Bahasa Melayu"],["Fri","21:00","22:00","English"],["Sat","16:00","17:00","Mathematics"],["Sat","17:00","18:00","Sejarah"]] },
   form2: { name:"Form 2", level:"s", lessons:[["Thu","20:00","21:00","Science"],["Thu","21:00","22:00","Geography"],["Fri","20:00","21:00","English"],["Fri","21:00","22:00","Bahasa Melayu"],["Sat","15:00","16:00","Mathematics"],["Sat","16:00","17:00","Sejarah"]] },
   form3: { name:"Form 3", level:"s", lessons:[["Thu","18:00","19:00","Science"],["Thu","19:00","20:00","Geography"],["Fri","19:00","20:00","Bahasa Melayu"],["Fri","20:00","21:00","English"],["Sat","14:00","15:00","Mathematics"],["Sat","15:00","16:00","Sejarah"]] },
-  form4: { name:"Form 4", level:"s", note:F45_SDG, lessons:[["Mon","19:00","20:00","Sejarah"],["Thu","19:00","20:00","Science"],["Fri","18:00","19:00","Perniagaan"],["Fri","19:00","20:00","English"],["Sat","15:15","16:30","Mathematics"],["Sat","16:30","17:45","Bahasa Melayu"],["Sat","17:45","19:00","Add Maths"]] },
-  form5: { name:"Form 5", level:"s", note:F45_SDG, lessons:[["Mon","18:00","19:00","Sejarah"],["Thu","17:00","18:00","Science"],["Fri","18:00","19:00","English"],["Fri","19:00","20:00","Perniagaan"],["Sat","14:00","15:15","Add Maths"],["Sat","16:30","17:45","Mathematics"],["Sat","17:45","19:00","Bahasa Melayu"]] },
+  form4: { name:"Form 4", level:"s", note:F45_SDG, lessons:[["Mon","19:00","20:00","Sejarah"],["Thu","19:00","20:00","Science"],["Fri","18:00","19:00","Perniagaan"],["Fri","19:00","20:00","English"],["Sat","13:30","14:45","Physics"],["Sat","14:45","16:00","Add Maths"],["Sat","16:30","17:45","Mathematics"],["Sat","17:45","19:00","Bahasa Melayu"]] },
+  form5: { name:"Form 5", level:"s", note:F45_SDG, lessons:[["Mon","18:00","19:00","Sejarah"],["Thu","17:00","18:00","Science"],["Fri","18:00","19:00","English"],["Fri","19:00","20:00","Perniagaan"],["Sat","13:30","14:45","Add Maths"],["Sat","14:45","16:00","Physics"],["Sat","16:30","17:45","Bahasa Melayu"],["Sat","17:45","19:00","Mathematics"]] },
 };
 const F45_KJG = "Science stream: Physics, Chemistry and Biology. Other students: Accounts and Science. Attend only the subjects you have registered for.";
 // Kajang: updated from the written timetable 2027 (19 Dec 2026). No room numbers given, so none are shown.
